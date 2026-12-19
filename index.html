@@ -42,14 +42,6 @@
       -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
       mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
     }
-    @media (max-aspect-ratio: 9/16) {
-      main { background: linear-gradient(120deg, #44563f, #182726 45%, #071016 70%); }
-      main::before { background: linear-gradient(transparent 15%, #050c11 88%); }
-      video {
-        -webkit-mask-image: linear-gradient(transparent, black 2%, black 93%, transparent);
-        mask-image: linear-gradient(transparent, black 2%, black 93%, transparent);
-      }
-    }
     .controls {
       position: absolute;
       left: 50%;
@@ -90,13 +82,53 @@
     svg { width: 20px; height: 20px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; fill: none; }
     #toggle svg { width: 17px; height: 17px; fill: currentColor; }
     .playing .play, .full .expand, :not(.playing) > svg > .pause, :not(.full) > svg > .shrink { display: none; }
-    @media (max-height: 590px) and (orientation: landscape) {
-      .controls { left: auto; right: max(4%, env(safe-area-inset-right)); top: 0; bottom: 0; flex-direction: column; justify-content: center; transform: none; }
+    @media (max-height: 590px) and (min-aspect-ratio: 1001/1000) {
+      .controls { left: max(4%, env(safe-area-inset-left)); top: 0; bottom: 0; flex-direction: column; justify-content: center; transform: none; }
       .controls::before, .controls::after { display: none; }
     }
-    @media (max-height: 590px) and (orientation: portrait) {
-      .controls { bottom: 1%; }
-      video { width: min(100vw, 53vh); margin-bottom: 5vh; }
+    .dedication {
+      position: absolute;
+      top: 47%;
+      left: calc(73% + 12.94vh);
+      left: calc(73% + 12.94dvh);
+      transform: translate(-50%, -50%);
+      margin: 0;
+      font: italic min(3.7vw, 7.5vh, 76px)/1.2 Georgia, "Times New Roman", serif;
+      color: #ffe5b5;
+      white-space: nowrap;
+      text-shadow: 0 2px 12px #0009;
+    }
+    .dedication span { font: normal .75em/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; }
+    @media (max-aspect-ratio: 1/1) {
+      /* Leave room for the dedication between the ribbon and the controls. */
+      main {
+        --space: calc(76px + env(safe-area-inset-bottom));
+        padding-bottom: var(--space);
+        background: #050c11;
+      }
+      main::before {
+        bottom: var(--space);
+        -webkit-mask-image: linear-gradient(black 87%, transparent);
+        mask-image: linear-gradient(black 87%, transparent);
+      }
+      video {
+        width: min(100vw, calc((100vh - var(--space)) * 9 / 16));
+        width: min(100vw, calc((100dvh - var(--space)) * 9 / 16));
+        --vertical: linear-gradient(transparent, black 2%, black 90%, transparent);
+        --horizontal: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+        -webkit-mask-image: var(--vertical), var(--horizontal);
+        -webkit-mask-composite: source-in;
+        mask-image: var(--vertical), var(--horizontal);
+        mask-composite: intersect;
+      }
+      .dedication {
+        top: auto;
+        bottom: calc(58px + max(2.5%, env(safe-area-inset-bottom)));
+        left: auto;
+        right: max(8%, calc(50% - 23vh));
+        transform: none;
+        font-size: clamp(24px, 7.3vw, 38px);
+      }
     }
     #error { position: absolute; bottom: 2%; padding: .7em 1em; border-radius: 6px; background: #0a191b; text-align: center; }
     a { color: inherit; }
@@ -109,6 +141,7 @@
            aria-label="Seven white lilies open one by one. The bouquet sways as petals drift past a golden bow.">
       <a href="./lilies.mp4">Watch White Lilies</a>
     </video>
+    <h1 class="dedication">For Disha <span>😊</span></h1>
     <div class="controls" role="group" aria-label="Animation controls" hidden>
       <button id="replay" title="Replay from the beginning" aria-label="Replay from the beginning">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4.1 10a8.2 8.2 0 1 1 .9 6.3"/></svg>
