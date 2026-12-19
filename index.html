@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>White Lilies</title>
+  <meta name="theme-color" content="#081618">
+  <meta name="description" content="Seven white lilies open in the light, wrapped in green and tied with a golden bow.">
+  <meta property="og:title" content="White Lilies">
+  <meta property="og:description" content="Watch a bouquet of white lilies bloom.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://pradeepyedage02.github.io/lily/poster.jpg">
+  <meta property="og:image:alt" content="White lilies with golden centers and a satin bow">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-16 -16 32 32'%3E%3Crect x='-16' y='-16' width='32' height='32' rx='8' fill='%230d2926'/%3E%3Cg fill='%23fff7eb'%3E%3Cpath id='p' d='M0 0Q-7-7 0-14Q7-7 0 0Q-7 7 0 14Q7 7 0 0'/%3E%3Cuse href='%23p' transform='rotate(60)'/%3E%3Cuse href='%23p' transform='rotate(-60)'/%3E%3C/g%3E%3Ccircle r='3' fill='%23e7a947'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #020508; color: #fff1d7; font-family: system-ui, sans-serif; }
+    main {
+      height: 100vh;
+      height: 100dvh;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+      background: radial-gradient(ellipse at 30% 10%, #344838, #0f2327 50%, #020508);
+    }
+    main::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #020508 url("./light.jpg") center / auto 100% no-repeat;
+      z-index: -1;
+    }
+    video {
+      display: block;
+      height: auto;
+      width: min(100vw, 56.25vh);
+      width: min(100vw, 56.25dvh);
+      aspect-ratio: 9 / 16;
+      object-fit: contain;
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+    @media (max-aspect-ratio: 9/16) {
+      main { background: linear-gradient(120deg, #44563f, #182726 45%, #071016 70%); }
+      main::before { background: linear-gradient(transparent 15%, #050c11 88%); }
+      video {
+        -webkit-mask-image: linear-gradient(transparent, black 2%, black 93%, transparent);
+        mask-image: linear-gradient(transparent, black 2%, black 93%, transparent);
+      }
+    }
+    .controls {
+      position: absolute;
+      left: 50%;
+      bottom: max(2.5%, env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: clamp(5px, 2vw, 14px);
+    }
+    .controls::before, .controls::after {
+      content: "";
+      width: min(14vw, 74px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d7b47280);
+    }
+    .controls::after { transform: scaleX(-1); }
+    button {
+      appearance: none;
+      border-radius: 50%;
+      border: 1px solid transparent;
+      color: #f3d9a5;
+      background: transparent;
+      padding: 0;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button[hidden], .controls[hidden] { display: none; }
+    button:hover, button:focus-visible { color: white; background: #f4cc881a; }
+    button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    button:active { transform: scale(.94); }
+    #toggle { border-color: #eac689ac; background-color: #111c1ccc; }
+    #toggle:hover { background-color: #3c3729; }
+    svg { width: 20px; height: 20px; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; fill: none; }
+    #toggle svg { width: 17px; height: 17px; fill: currentColor; }
+    .playing .play, .full .expand, :not(.playing) > svg > .pause, :not(.full) > svg > .shrink { display: none; }
+    @media (max-height: 590px) and (orientation: landscape) {
+      .controls { left: auto; right: max(4%, env(safe-area-inset-right)); top: 0; bottom: 0; flex-direction: column; justify-content: center; transform: none; }
+      .controls::before, .controls::after { display: none; }
+    }
+    @media (max-height: 590px) and (orientation: portrait) {
+      .controls { bottom: 1%; }
+      video { width: min(100vw, 53vh); margin-bottom: 5vh; }
+    }
+    #error { position: absolute; bottom: 2%; padding: .7em 1em; border-radius: 6px; background: #0a191b; text-align: center; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main aria-label="White Lilies">
+    <video controls muted playsinline loop preload="none" poster="./poster.jpg"
+           width="1080" height="1920" src="./lilies.mp4"
+           aria-label="Seven white lilies open one by one. The bouquet sways as petals drift past a golden bow.">
+      <a href="./lilies.mp4">Watch White Lilies</a>
+    </video>
+    <div class="controls" role="group" aria-label="Animation controls" hidden>
+      <button id="replay" title="Replay from the beginning" aria-label="Replay from the beginning">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v6h6M4.1 10a8.2 8.2 0 1 1 .9 6.3"/></svg>
+      </button>
+      <button id="toggle" title="Play" aria-label="Play">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path class="play" d="M6 3 21 12 6 21Z"/>
+          <path class="pause" d="M5 4h4v16H5zM15 4h4v16h-4z"/>
+        </svg>
+      </button>
+      <button id="screen" title="Full screen" aria-label="Full screen">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path class="expand" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>
+          <path class="shrink" d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/>
+        </svg>
+      </button>
+    </div>
+    <p id="error" role="alert" hidden>Playback unavailable. <a href="./lilies.mp4">Open the video directly</a></p>
+  </main>
+  <script>
+    const stage = document.querySelector('main');
+    const video = document.querySelector('video');
+    const controls = document.querySelector('.controls');
+    const toggle = document.querySelector('#toggle');
+    const screenButton = document.querySelector('#screen');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const bloomEnd = 4;
+
+    function setLabel(button, text) {
+      button.title = text;
+      button.setAttribute('aria-label', text);
+    }
+    function updatePlayback() {
+      const playing = !video.paused && !video.ended;
+      toggle.classList.toggle('playing', playing);
+      setLabel(toggle, playing ? 'Pause' : 'Play');
+    }
+    function showError() {
+      controls.hidden = true;
+      document.querySelector('#error').hidden = false;
+    }
+    async function play() {
+      try { await video.play(); }
+      catch (error) {
+        // Some mobile browsers require a tap before playback can start.
+        if (video.error) showError();
+        else updatePlayback();
+      }
+    }
+    function togglePlayback() {
+      if (video.paused || video.ended) play();
+      else video.pause();
+    }
+    video.controls = false;
+    video.loop = false;
+    video.muted = true;
+    controls.hidden = false;
+    video.addEventListener('error', showError);
+    video.addEventListener('play', updatePlayback);
+    video.addEventListener('pause', updatePlayback);
+    // The last frame leads back to the first fully open bouquet.
+    video.addEventListener('ended', () => {
+      video.currentTime = bloomEnd;
+      play();
+    });
+    toggle.addEventListener('click', togglePlayback);
+    video.addEventListener('click', togglePlayback);
+    document.querySelector('#replay').addEventListener('click', () => {
+      video.currentTime = 0;
+      play();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.code === 'Space' && !event.repeat && event.target === document.body) {
+        event.preventDefault();
+        togglePlayback();
+      }
+    });
+    screenButton.hidden = !document.fullscreenEnabled && !video.webkitEnterFullscreen;
+    screenButton.addEventListener('click', async () => {
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (document.fullscreenEnabled) await stage.requestFullscreen();
+        else video.webkitEnterFullscreen();
+      } catch {
+        // Keep playback available if the browser blocks full screen.
+        screenButton.hidden = true;
+      }
+    });
+    document.addEventListener('fullscreenchange', () => {
+      const full = Boolean(document.fullscreenElement);
+      screenButton.classList.toggle('full', full);
+      setLabel(screenButton, full ? 'Exit full screen' : 'Full screen');
+    });
+    motion.addEventListener?.('change', () => { if (motion.matches) video.pause(); });
+    if (video.error) showError();
+    else if (!motion.matches) play();
+  </script>
+</body>
+</html>
